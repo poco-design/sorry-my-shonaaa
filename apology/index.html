@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>sorry bbygurl 🥺</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffe6eb, #fff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* pages */
+.page {
+    position: absolute;
+    max-width: 320px;
+    padding: 20px;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: 0.4s;
+    z-index: 1;
+}
+
+.page.active {
+    opacity: 1;
+    transform: scale(1);
+    z-index: 5;
+}
+
+/* text */
+h1 { color: #ff4d6d; }
+p { color: #555; font-size: 15px; }
+
+.big-msg {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-top: 10px;
+}
+
+/* emoji */
+.emoji {
+    font-size: 55px;
+    animation: bounce 2s infinite;
+}
+
+/* buttons */
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 20px;
+    margin-top: 15px;
+    cursor: pointer;
+    position: relative;
+    z-index: 10;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+button:active {
+    transform: scale(0.92);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.yes {
+    background: #ff4d6d;
+    color: white;
+}
+
+.no {
+    background: #ccc;
+    position: absolute;
+}
+
+/* animations */
+@keyframes bounce {
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+}
+
+/* hearts */
+.heart {
+    position: absolute;
+    color: #ff4d6d;
+    animation: floatUp 5s linear infinite;
+    z-index: 0;
+}
+
+@keyframes floatUp {
+    0%{transform:translateY(100vh);opacity:1;}
+    100%{transform:translateY(-10vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+    <div class="emoji">😭</div>
+    <h1>Namrata... 🥺💗</h1>
+    <p>my bbygurl 👉👈</p>
+    <p>sorry...</p>
+    <button onclick="tapEffect(this); next(1)">tap 🥺</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+    <div class="emoji">🥺</div>
+    <p>i messed up...</p>
+    <p>i didn’t mean to hurt you 😭</p>
+    <button onclick="tapEffect(this); next(2)">tap again 👉👈</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+    <div class="emoji">😭</div>
+    <p>i know you're upset...</p>
+    <p>and you have every right to be 💔</p>
+    <button onclick="tapEffect(this); next(3)">last one 🥺</button>
+</div>
+
+<!-- FINAL PAGE -->
+<div class="page" id="p4">
+    <div class="emoji">🥺</div>
+
+    <h1>i’m really really sorry 😭💗</h1>
+
+    <p class="big-msg">
+        i know i hurt you today… and i hate that i made you feel that way 😭<br><br>
+        you didn’t deserve those words at all…<br><br>
+        i’ve been trying to be better, and i promise i’ll keep trying…<br><br>
+        please don’t think i’m that same person again… 🥺<br><br>
+        you matter a lot to me… 💔
+    </p>
+
+    <h2 style="color:#ff4d6d;">forgive me? 😭👉👈</h2>
+
+    <button class="yes" onclick="tapEffect(this); yesClick()">yes 💖</button>
+    <button class="no" id="noBtn">no 😭</button>
+</div>
+
+<!-- THANK YOU -->
+<div class="page" id="p5">
+    <div class="emoji">🥺💖</div>
+    <h1>thank you Namrata 😭❤️</h1>
+    <p>i’ll be better… pakka 👉👈</p>
+</div>
+
+<script>
+// page switch
+function next(n){
+    let current = document.getElementById("p"+n);
+    let nextPage = document.getElementById("p"+(n+1));
+    current.classList.remove("active");
+    nextPage.classList.add("active");
+}
+
+function yesClick(){
+    document.getElementById("p4").classList.remove("active");
+    document.getElementById("p5").classList.add("active");
+}
+
+// tap effect
+function tapEffect(el){
+    el.style.transform = "scale(0.9)";
+    setTimeout(()=>{ el.style.transform = "scale(1)"; },100);
+}
+
+// hearts
+function createHeart(){
+    const h=document.createElement("div");
+    h.classList.add("heart");
+    h.innerHTML="💗";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),5000);
+}
+setInterval(createHeart,300);
+
+// moving NO button
+const noBtn=document.getElementById("noBtn");
+let count=0;
+
+noBtn.addEventListener("mouseover",()=>{
+    noBtn.style.left=Math.random()*70+"vw";
+    noBtn.style.top=Math.random()*70+"vh";
+
+    count++;
+    if(count>5){
+        noBtn.style.display="none";
+    }
+});
+</script>
+
+</body>
+</html>
